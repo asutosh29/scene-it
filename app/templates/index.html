@@ -6,6 +6,7 @@
     <title>SceneIt!</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png.jpg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&display=swap" rel="stylesheet">
@@ -797,11 +798,7 @@
             <button class="scroll-button scroll-right">&gt;</button>
             {% endif %}
             <div class="row-content">
-                <div id="row1" class="row">
-                    {% if not upcoming_events %}
-                        <h3 class="no-events-message">NO EVENTS PRESENT!</h3>
-                    {% endif %}
-                </div>
+                <div id="row1" class="row"></div>
             </div>
         </div>
 
@@ -814,11 +811,7 @@
             <button class="scroll-button scroll-right">&gt;</button>
             {% endif %}
             <div class="row-content">
-                <div id="row2" class="row">
-                    {% if not ongoing_events %}
-                        <h3 class="no-events-message">NO EVENTS PRESENT!</h3>
-                    {% endif %}
-                </div>
+                <div id="row2" class="row"></div>
             </div>
         </div>
 
@@ -831,11 +824,7 @@
             <button class="scroll-button scroll-right">&gt;</button>
             {% endif %}
             <div class="row-content">
-                <div id="row3" class="row">
-                    {% if not feedback_items %}
-                        <h3 class="no-events-message">NO EVENTS PRESENT!</h3>
-                    {% endif %}
-                </div>
+                <div id="row3" class="row"></div>
             </div>
         </div>
     </div>
@@ -910,17 +899,11 @@
         const row = document.getElementById(rowId);
         row.innerHTML = ''; // Clear existing content
 
-        // Get unique events
-        
-        // const uniqueEvents = getUniqueEvents(data);
+        if (data.length === 0) {
+            row.innerHTML = '<h3 class="no-events-message">Nothing here yet!</h3>';
+            return;
+        }
 
-
-        // if (uniqueEvents.length === 0) {
-        //     row.innerHTML = '<h3 class="no-events-message">NO EVENTS PRESENT!</h3>';
-        //     return;
-        // }
-
-        // edit data.... to uniqueEvents
         data.forEach((item, index) => {
             const card = createCard(item, index);
             row.appendChild(card);
