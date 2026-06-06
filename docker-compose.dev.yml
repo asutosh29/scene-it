@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sceneit
+      POSTGRES_USER: sceneit
+      POSTGRES_PASSWORD: sceneit
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sceneit"]
+      interval: 2s
+      retries: 10
+
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      POSTGRES_URL: postgresql://sceneit:sceneit@db:5432/sceneit
+      SECRET_KEY: "${SECRET_KEY:-dev-secret-key-change-in-production}"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
